@@ -1,0 +1,576 @@
+{
+  "app": "whole-home-designer",
+  "version": 2,
+  "exportedAt": "2026-12-14T10:19:00.235Z",
+  "data": {
+    "version": 2,
+    "projectName": "两室一厅 · 全屋智能方案",
+    "products": [
+      {
+        "id": "p01",
+        "name": "智能吸顶灯",
+        "model": "Yeelight C1",
+        "category": "智能照明",
+        "price": 399,
+        "icon": "💡"
+      },
+      {
+        "id": "p02",
+        "name": "智能筒射灯",
+        "model": "米家筒灯 Pro",
+        "category": "智能照明",
+        "price": 129,
+        "icon": "🔦"
+      },
+      {
+        "id": "p03",
+        "name": "LED 灯带",
+        "model": "Yeelight 灯带 3",
+        "category": "智能照明",
+        "price": 199,
+        "icon": "✨",
+        "shape": "line",
+        "length": 2
+      },
+      {
+        "id": "p04",
+        "name": "智能台灯",
+        "model": "米家台灯 2",
+        "category": "智能照明",
+        "price": 249,
+        "icon": "🛋️"
+      },
+      {
+        "id": "p05",
+        "name": "智能门锁",
+        "model": "小米智能门锁 Pro",
+        "category": "安防报警",
+        "price": 1299,
+        "icon": "🔐"
+      },
+      {
+        "id": "p06",
+        "name": "智能摄像机",
+        "model": "小米摄像机 3",
+        "category": "安防报警",
+        "price": 249,
+        "icon": "📷"
+      },
+      {
+        "id": "p07",
+        "name": "智能门铃",
+        "model": "米家智能门铃 3",
+        "category": "安防报警",
+        "price": 399,
+        "icon": "🔔"
+      },
+      {
+        "id": "p08",
+        "name": "烟雾报警器",
+        "model": "小米烟雾报警器",
+        "category": "安防报警",
+        "price": 149,
+        "icon": "🚨"
+      },
+      {
+        "id": "p09",
+        "name": "人体传感器",
+        "model": "米家人体传感器 2",
+        "category": "环境传感",
+        "price": 79,
+        "icon": "🧍"
+      },
+      {
+        "id": "p10",
+        "name": "门窗传感器",
+        "model": "米家门窗传感器 2",
+        "category": "环境传感",
+        "price": 69,
+        "icon": "🚪"
+      },
+      {
+        "id": "p11",
+        "name": "温湿度传感器",
+        "model": "米家温湿度计 2",
+        "category": "环境传感",
+        "price": 59,
+        "icon": "🌡️"
+      },
+      {
+        "id": "p12",
+        "name": "光照传感器",
+        "model": "米家光照传感器",
+        "category": "环境传感",
+        "price": 89,
+        "icon": "☀️"
+      },
+      {
+        "id": "p13",
+        "name": "智能开关",
+        "model": "米家开关（零火版）",
+        "category": "控制面板",
+        "price": 99,
+        "icon": "🔘"
+      },
+      {
+        "id": "p14",
+        "name": "无线场景开关",
+        "model": "米家无线开关 Pro",
+        "category": "控制面板",
+        "price": 89,
+        "icon": "🎛️"
+      },
+      {
+        "id": "p15",
+        "name": "智能中控屏",
+        "model": "小米家庭屏 10",
+        "category": "控制面板",
+        "price": 699,
+        "icon": "📱"
+      },
+      {
+        "id": "p16",
+        "name": "智能窗帘电机",
+        "model": "米家智能窗帘 2",
+        "category": "窗帘遮阳",
+        "price": 699,
+        "icon": "🪟"
+      },
+      {
+        "id": "p17",
+        "name": "智能晾衣机",
+        "model": "米家智能晾衣机 Pro",
+        "category": "窗帘遮阳",
+        "price": 999,
+        "icon": "👕"
+      },
+      {
+        "id": "p18",
+        "name": "空调伴侣",
+        "model": "米家空调伴侣 2",
+        "category": "智能家电",
+        "price": 149,
+        "icon": "❄️"
+      },
+      {
+        "id": "p19",
+        "name": "智能插座",
+        "model": "米家智能插座 3",
+        "category": "智能家电",
+        "price": 69,
+        "icon": "🔌"
+      },
+      {
+        "id": "p20",
+        "name": "扫地机器人",
+        "model": "石头 G20",
+        "category": "智能家电",
+        "price": 3499,
+        "icon": "🤖"
+      },
+      {
+        "id": "p21",
+        "name": "空气净化器",
+        "model": "米家净化器 4 Pro",
+        "category": "智能家电",
+        "price": 1499,
+        "icon": "🌬️"
+      },
+      {
+        "id": "p22",
+        "name": "智能音箱",
+        "model": "小爱音箱 Pro",
+        "category": "影音网络",
+        "price": 299,
+        "icon": "🔊"
+      },
+      {
+        "id": "p23",
+        "name": "智能电视",
+        "model": "小米电视 S65",
+        "category": "影音网络",
+        "price": 2999,
+        "icon": "📺"
+      },
+      {
+        "id": "p24",
+        "name": "Wi-Fi 路由器",
+        "model": "小米路由器 AX6000",
+        "category": "影音网络",
+        "price": 599,
+        "icon": "📶"
+      },
+      {
+        "id": "p25",
+        "name": "多模网关",
+        "model": "米家多模网关 2",
+        "category": "影音网络",
+        "price": 199,
+        "icon": "🌐"
+      },
+      {
+        "id": "p26",
+        "name": "燃气报警器",
+        "model": "小米燃气报警器",
+        "category": "安防报警",
+        "price": 189,
+        "icon": "⚠️"
+      },
+      {
+        "id": "p27",
+        "name": "嵌入式灯条",
+        "model": "磁吸轨道灯条 1m",
+        "category": "智能照明",
+        "price": 159,
+        "icon": "✧",
+        "shape": "line",
+        "length": 3
+      }
+    ],
+    "categories": [
+      "智能照明",
+      "安防报警",
+      "环境传感",
+      "控制面板",
+      "窗帘遮阳",
+      "智能家电",
+      "影音网络"
+    ],
+    "hotkeys": {
+      "select": "z",
+      "device": "x",
+      "delete": "c",
+      "room": "v"
+    },
+    "canvases": [
+      {
+        "id": "canvas_mxn4eex4xp0o",
+        "name": "两室一厅",
+        "rooms": [
+          {
+            "id": "room_mxn4eex5qdqr",
+            "name": "客厅",
+            "type": "客厅",
+            "color": "#dbeafe",
+            "x": 196,
+            "y": 133,
+            "w": 280,
+            "h": 252
+          },
+          {
+            "id": "room_mxn4eex5ovw2",
+            "name": "餐厅",
+            "type": "餐厅",
+            "color": "#ffedd5",
+            "x": 476,
+            "y": 133,
+            "w": 168,
+            "h": 252
+          },
+          {
+            "id": "room_mxn4eex5lkhw",
+            "name": "厨房",
+            "type": "厨房",
+            "color": "#fef3c7",
+            "x": 644,
+            "y": 133,
+            "w": 196,
+            "h": 252
+          },
+          {
+            "id": "room_mxn4eex5rlmi",
+            "name": "主卧",
+            "type": "卧室",
+            "color": "#ede9fe",
+            "x": 196,
+            "y": 385,
+            "w": 224,
+            "h": 196
+          },
+          {
+            "id": "room_mxn4eex5yrma",
+            "name": "次卧",
+            "type": "卧室",
+            "color": "#ede9fe",
+            "x": 420,
+            "y": 385,
+            "w": 196,
+            "h": 196
+          },
+          {
+            "id": "room_mxn4eex5dl0q",
+            "name": "卫生间",
+            "type": "卫生间",
+            "color": "#d1fae5",
+            "x": 616,
+            "y": 385,
+            "w": 112,
+            "h": 196
+          },
+          {
+            "id": "room_mxn4eex5mfmd",
+            "name": "阳台",
+            "type": "阳台",
+            "color": "#e0f2fe",
+            "x": 728,
+            "y": 385,
+            "w": 112,
+            "h": 196
+          }
+        ],
+        "devices": [
+          {
+            "id": "dev_mxn4eex56eu8",
+            "productId": "p01",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 6,
+            "y": 4.575
+          },
+          {
+            "id": "dev_mxn4eex5y8ep",
+            "productId": "p23",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 7.5,
+            "y": 2.875
+          },
+          {
+            "id": "dev_mxn4eex5c6cb",
+            "productId": "p22",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 4,
+            "y": 6.175
+          },
+          {
+            "id": "dev_mxn4eex5uhxd",
+            "productId": "p09",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 8.2,
+            "y": 4.575
+          },
+          {
+            "id": "dev_mxn4eex5f2n1",
+            "productId": "p20",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 4.7,
+            "y": 5.975
+          },
+          {
+            "id": "dev_mxn4eex5apfi",
+            "productId": "p15",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 10,
+            "y": 4.375
+          },
+          {
+            "id": "dev_mxn4eex525pa",
+            "productId": "p01",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 10,
+            "y": 2.875
+          },
+          {
+            "id": "dev_mxn4eex51g4w",
+            "productId": "p08",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 12.7,
+            "y": 3.375
+          },
+          {
+            "id": "dev_mxn4eex5a8y0",
+            "productId": "p19",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 14,
+            "y": 4.875
+          },
+          {
+            "id": "dev_mxn4eex5zc7f",
+            "productId": "p01",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 5.5,
+            "y": 8.575
+          },
+          {
+            "id": "dev_mxn4eex5s6g2",
+            "productId": "p16",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 4.5,
+            "y": 7.375
+          },
+          {
+            "id": "dev_mxn4eex5x1cd",
+            "productId": "p11",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 7,
+            "y": 9.775
+          },
+          {
+            "id": "dev_mxn4eex5awfc",
+            "productId": "p01",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 9.2,
+            "y": 8.575
+          },
+          {
+            "id": "dev_mxn4eex5rqys",
+            "productId": "p16",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 7.9,
+            "y": 7.375
+          },
+          {
+            "id": "dev_mxn4eex5sf4e",
+            "productId": "p05",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 11.3,
+            "y": 8.375
+          },
+          {
+            "id": "dev_mxn4eex568ry",
+            "productId": "p10",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 11.1,
+            "y": 7.375
+          },
+          {
+            "id": "dev_mxn4eex5lnt3",
+            "productId": "p17",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 14,
+            "y": 8.575
+          },
+          {
+            "id": "dev_mxn4eex5bifd",
+            "productId": "p25",
+            "qty": 1,
+            "note": "",
+            "scale": 1,
+            "x": 11.9,
+            "y": 9.975
+          }
+        ],
+        "walls": [
+          {
+            "id": "wall_mxn4eex54tyw",
+            "x1": 3.5,
+            "y1": 2.38,
+            "x2": 15,
+            "y2": 2.38
+          },
+          {
+            "id": "wall_mxn4eex5uipt",
+            "x1": 3.5,
+            "y1": 6.88,
+            "x2": 15,
+            "y2": 6.88
+          },
+          {
+            "id": "wall_mxn4eex5eo61",
+            "x1": 3.5,
+            "y1": 10.38,
+            "x2": 15,
+            "y2": 10.38
+          },
+          {
+            "id": "wall_mxn4eex5mxsg",
+            "x1": 3.5,
+            "y1": 2.375,
+            "x2": 3.5,
+            "y2": 10.375
+          },
+          {
+            "id": "wall_mxn4eex50bkr",
+            "x1": 8.5,
+            "y1": 2.375,
+            "x2": 8.5,
+            "y2": 6.875
+          },
+          {
+            "id": "wall_mxn4eex52cir",
+            "x1": 11.5,
+            "y1": 2.375,
+            "x2": 11.5,
+            "y2": 6.875
+          },
+          {
+            "id": "wall_mxn4eex5h8pu",
+            "x1": 15,
+            "y1": 2.375,
+            "x2": 15,
+            "y2": 10.375
+          },
+          {
+            "id": "wall_mxn4eex5h3sd",
+            "x1": 7.5,
+            "y1": 6.875,
+            "x2": 7.5,
+            "y2": 10.375
+          },
+          {
+            "id": "wall_mxn4eex5gwj8",
+            "x1": 11,
+            "y1": 6.875,
+            "x2": 11,
+            "y2": 10.375
+          },
+          {
+            "id": "wall_mxn4eex5uax8",
+            "x1": 13,
+            "y1": 6.875,
+            "x2": 13,
+            "y2": 10.375
+          }
+        ],
+        "blueprint": null,
+        "view": {
+          "zoom": 1,
+          "grid": true,
+          "pan": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    ],
+    "activeCanvasId": "canvas_mxn4eex4xp0o",
+    "bomScope": "all",
+    "orientation": 0,
+    "serviceFee": {
+      "mode": "point",
+      "rate": 25
+    }
+  }
+}

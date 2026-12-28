@@ -1,0 +1,15 @@
+# 本地临时文件
+_test.*
+_preview*.png
+_selftest.html
+_chrome_profile*/
+.DS_Store
+Thumbs.db
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+*.log
+
+# WorkBuddy 本地预览缓存
+.workbuddy/

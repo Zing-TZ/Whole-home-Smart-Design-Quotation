@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全屋智能设计工作台 · Home Intelligence Designer</title>
+<meta name="description" content="开源的全屋智能设计工具：户型图纸设计、设备点位布置、产品清单管理与 Excel / PDF 导出。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">⌂</span>
+    <div class="brand-text">
+      <strong>全屋智能设计</strong>
+      <small>HOME INTELLIGENCE DESIGNER</small>
+    </div>
+  </div>
+
+  <div class="project-bar">
+    <label for="projectName">项目名称</label>
+    <input id="projectName" type="text" maxlength="40" value="我的全屋智能设计" spellcheck="false">
+    <span class="save-state" id="saveState">已自动保存</span>
+  </div>
+
+  <div class="top-actions">
+    <button class="btn" data-action="projects" title="本地项目库：切换 / 管理多套设计">项目库</button>
+    <button class="btn" data-action="new" title="新建空白项目">新建</button>
+    <button class="btn" data-action="templates" title="从户型模板开始">户型模板</button>
+    <span class="divider"></span>
+    <button class="btn" data-action="import-catalog" title="导入 XLSX / CSV 产品清单，按产品类型自动匹配图形">导入清单</button>
+    <button class="btn" data-action="import-blueprint" title="导入本地图纸：图片 / PPT / 手绘草图">导入图纸</button>
+    <button class="btn" data-action="export-png" title="导出图纸 PNG 图片">图纸 PNG</button>
+    <button class="btn" data-action="export-pdf" title="导出图纸与清单 PDF">导出 PDF</button>
+    <button class="btn btn-primary" data-action="export-xlsx" title="导出清单 Excel 表格">导出 Excel</button>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- 左侧：工具 + 产品库 -->
+  <aside class="side side-left" id="sideLeft">
+    <div class="tabs" id="leftTabs">
+      <button class="tab active" data-tab="tools">设计工具</button>
+      <button class="tab" data-tab="products">产品库</button>
+      <button class="side-toggle" data-collapse="left" title="缩进设计工具栏">«</button>
+    </div>
+    <div class="side-rail" data-expand="left" title="展开设计工具栏"><span>»</span><em>设计工具</em></div>
+
+    <div class="tab-page active" id="tab-tools">
+      <section class="block">
+        <h3>绘图工具</h3>
+        <div class="tool-grid" id="toolGrid">
+          <button class="tool-card active" data-tool="select"><span class="tool-ico">↖</span><span>选择 / 移动</span><kbd data-key="select">Z</kbd></button>
+          <button class="tool-card" data-tool="room"><span class="tool-ico">▭</span><span>画房间</span><kbd data-key="room">V</kbd></button>
+          <button class="tool-card" data-tool="wall"><span class="tool-ico"><img class="pen-ico" src="assets/cursor-pen.png" alt="画笔"></span><span>画墙体</span><kbd data-key="wall">B</kbd></button>
+          <button class="tool-card" data-tool="door"><span class="tool-ico"><img class="pen-ico" src="assets/cursor-pen.png" alt="画笔"></span><span>画门</span><kbd data-key="door">G</kbd></button>
+          <button class="tool-card" data-tool="window"><span class="tool-ico"><img class="pen-ico" src="assets/cursor-pen.png" alt="画笔"></span><span>画窗户</span><kbd data-key="window">N</kbd></button>
+          <button class="tool-card" data-tool="glass"><span class="tool-ico"><img class="pen-ico" src="assets/cursor-pen.png" alt="画笔"></span><span>玻璃门</span><kbd data-key="glass">T</kbd></button>
+          <button class="tool-card" data-tool="railing"><span class="tool-ico"><img class="pen-ico" src="assets/cursor-pen.png" alt="画笔"></span><span>防护栏</span><kbd data-key="railing">R</kbd></button>
+          <button class="tool-card" data-tool="yard"><span class="tool-ico">▧</span><span>无墙区</span><kbd data-key="yard">Y</kbd></button>
+          <button class="tool-card" data-tool="device"><span class="tool-ico">⌾</span><span>放设备</span><kbd data-key="device">X</kbd></button>
+          <button class="tool-card" data-tool="delete"><span class="tool-ico">✕</span><span>删除</span><kbd data-key="delete">C</kbd></button>
+        </div>
+        <div class="tool-sort-hint">✥ 长按任意工具卡可拖动调整顺序，其余图标自动补位（顺序会自动保存）</div>
+        <div class="tool-tip" id="toolTip">拖动房间或空白处可平移整个画布，拖动设备调整点位，点击选中后在右侧编辑属性。</div>
+      </section>
+      <section class="block">
+        <h3>快捷键设置</h3>
+        <button class="btn btn-block" data-action="hotkeys">⌨ 自定义快捷键</button>
+      </section>
+
+      <section class="block">
+        <h3>画布设置</h3>
+        <div class="row-between">
+          <span>显示网格</span>
+          <label class="switch"><input type="checkbox" id="gridToggle" checked><span></span></label>
+        </div>
+        <div class="row-between">
+          <span>缩放</span>
+          <div class="stepper">
+            <button data-action="zoom-out">−</button>
+            <b id="zoomLabel">100%</b>
+            <button data-action="zoom-in">+</button>
+          </div>
+        </div>
+        <button class="btn btn-block" data-action="fit">适应画布</button>
+      </section>
+
+      <section class="block">
+        <h3>3D 墙体、门、窗（图纸线立体化）</h3>
+        <button class="btn btn-block btn-primary" data-action="walls-draw" title="在 2D 图纸上手绘直线，画出的红线默认即为墙段">✎ 手绘墙线（默认成为墙体）</button>
+        <button class="btn btn-block btn-door" data-action="doors-draw" title="在墙上拖出蓝线，3D 中只在该位置开门，不再自动生成门">🚪 画门（在墙上开洞）</button>
+        <button class="btn btn-block btn-window" data-action="windows-draw" title="在墙上拖出青绿线，3D 中生成带窗台和玻璃的窗户">▣ 画窗户（半高玻璃窗）</button>
+        <button class="btn btn-block btn-glass" data-action="glass-draw" title="在墙上拖出紫线，3D 中生成落地玻璃推拉门">▥ 画玻璃门（落地玻璃）</button>
+        <button class="btn btn-block btn-rail" data-action="railings-draw" title="拖出橙色线段，3D 中生成带立柱的防护栏杆">▥ 画防护栏（3D 栏杆）</button>
+        <button class="btn btn-block btn-yard" data-action="yards-draw" title="拖出一个矩形，标记无墙的院子/庭院区域，3D 中铺成草坪">▧ 画无墙区（院子）</button>
+        <button class="btn btn-block" data-action="walls-rooms" title="把已画房间的边界线转成 3D 墙体">▤ 从房间边界生成墙体</button>
+        <button class="btn btn-block" data-action="walls-blueprint" title="识别导入图纸里的横竖墙线并立体化">⌗ 从导入图纸识别墙线</button>
+        <button class="btn btn-block btn-danger-ghost" data-action="walls-clear">清除墙体</button>
+        <button class="btn btn-block btn-danger-ghost" data-action="doors-clear">清除门 / 窗 / 玻璃门</button>
+        <button class="btn btn-block btn-danger-ghost" data-action="railings-clear">清除防护栏</button>
+        <button class="btn btn-block btn-danger-ghost" data-action="yards-clear">清除院子 / 无墙区</button>
+        <div class="wall-count" id="wallCount">当前 0 段墙 · 0 扇门</div>
+        <div class="wall-hint"><b style="color:#e03131">红色＝墙</b>，<b style="color:#1e6cff">蓝色＝门</b>，<b style="color:#0ca678">青绿＝窗</b>，<b style="color:#a855f7">紫色＝玻璃门</b>，<b style="color:#f08c00">橙色＝防护栏</b>，<b style="color:#2f9e44">绿色虚框＝无墙区（院子）</b>。用「画墙体」拖出直线可连续绘制；把门 / 窗 / 玻璃门的线画在红墙上，切到 3D 场景就只在这些位置开洞或装玻璃，不会自动生成。防护栏在 3D 中立成栏杆，无墙区只铺地面不生成墙。用「删除」工具点线段或区域可删除。</div>
+      </section>
+
+      <section class="block">
+        <h3>快捷操作</h3>
+        <button class="btn btn-block" data-action="undo">↶ 撤销 <kbd>Ctrl+Z</kbd></button>
+        <button class="btn btn-block" data-action="redo">↷ 重做 <kbd>Ctrl+Y</kbd></button>
+        <button class="btn btn-block btn-danger-ghost" data-action="clear">清空画布</button>
+      </section>
+
+      <section class="block help-block">
+        <h3>使用提示</h3>
+        <ol>
+          <li>选择「画房间」，在画布上拖拽绘制房间。</li>
+          <li>切换到「产品库」，拖设备图标到图纸上放置点位。</li>
+          <li>右侧「属性」可编辑房间尺寸与设备数量。</li>
+          <li>「清单」自动汇总产品，可导出 Excel 与 PDF。</li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="tab-page" id="tab-products">
+      <div class="product-head">
+        <input type="search" id="productSearch" placeholder="搜索产品 / 型号 / 分类" autocomplete="off">
+        <button class="btn btn-primary btn-sm" data-action="add-product">＋ 新增</button>
+      </div>
+      <div class="chips" id="categoryChips"></div>
+      <div class="cat-manage-bar"><button class="btn btn-sm" data-action="categories">⚙ 管理分类</button></div>
+      <div class="product-list" id="productList"></div>
+      <div class="product-foot">共 <b id="productCount">0</b> 件产品 · 已载入小米产品清单 · 可拖拽到图纸上使用</div>
+    </div>
+  </aside>
+
+  <!-- 中间：图纸画布 -->
+  <section class="stage">
+    <div class="stage-bar">
+      <div class="stage-title"><span class="dot"></span><span id="stageName">户型图纸</span> <em id="stageSub">未选择对象</em></div>
+      <div class="stage-tools">
+        <div class="view-switch" id="viewSwitch">
+          <button class="vs-btn active" data-view="2d" title="2D 平面图纸">2D 图纸</button>
+          <button class="vs-btn" data-view="3d" title="3D 立体场景">3D 场景</button>
+        </div>
+        <button class="dir-btn" data-action="orientation" title="调整图纸方向：罗盘与 3D 视角同步旋转">
+          <span class="dir-needle" id="dirNeedle">▲</span><span id="dirName">北</span>
+        </button>
+        <span class="divider"></span>
+        <button class="icon-btn" data-action="zoom-out" title="缩小">−</button>
+        <span class="zoom-mini" id="zoomMini">100%</span>
+        <button class="icon-btn" data-action="zoom-in" title="放大">＋</button>
+        <button class="icon-btn" data-action="fit" title="适应画布">⤢</button>
+      </div>
+    </div>
+
+    <div class="tools3d" id="tools3d" hidden>
+      <button class="icon-btn" data-action="3d-zoom-out" title="缩小">−</button>
+      <span class="zoom-mini" id="zoom3dLabel">100%</span>
+      <button class="icon-btn" data-action="3d-zoom-in" title="放大">＋</button>
+      <button class="icon-btn" data-action="3d-reset" title="复位视角">⌂</button>
+      <button class="btn btn-sm" data-action="3d-expand" id="expand3dBtn" title="还原两侧面板">⤡ 还原面板</button>
+      <span class="divider"></span>
+      <button class="icon-btn" data-action="3d-labels" title="显示/隐藏设备名称" id="label3dBtn">🏷</button>
+      <button class="btn btn-sm" data-action="3d-wall-mode" id="wallModeBtn" title="切换墙体模式：图纸墙线全高立体化 / 近墙剖切">▣ 全高墙</button>
+      <span class="t3d-hint">3D 视图已等比放大 · 画布上按住左右拖动旋转视角 · Shift/中键拖动平移 · 右侧面板调光照/朝向/开阔度 · 滚轮/＋− 缩放 · Delete 删除</span>
+    </div>
+
+    <div class="canvas-tabs" id="canvasTabs"></div>
+
+    <div class="float-picker" id="floatPicker" hidden>
+      <div class="fp-head" id="fpHead"><span>⌾ 选择设备</span><button class="fp-min" id="fpMin" title="收起">−</button></div>
+      <div class="fp-body" id="fpBody">
+        <input type="search" id="fpSearch" placeholder="搜索产品…" autocomplete="off">
+        <div class="fp-list" id="fpList"></div>
+      </div>
+    </div>
+
+    <div class="canvas-scroll" id="canvasScroll">
+      <div class="compass" id="compass" title="图纸朝向（点击工具栏「方向」可调整）">
+        <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">
+          <circle cx="36" cy="36" r="31" fill="rgba(255,255,255,.92)" stroke="#d3dbe6" stroke-width="1.5"/>
+          <circle cx="36" cy="36" r="24" fill="none" stroke="#e6eaf1" stroke-width="1"/>
+          <g id="compassDial">
+            <path d="M36 12 L42 36 L36 32 L30 36 Z" fill="#ef7a52"/>
+            <path d="M36 60 L30 36 L36 40 L42 36 Z" fill="#b9c5d6"/>
+            <text x="36" y="9" font-size="10" font-weight="700" fill="#5b6478" text-anchor="middle">N</text>
+          </g>
+        </svg>
+        <span class="compass-label" id="compassLabel">朝向 北</span>
+      </div>
+      <!-- 画布四边方位标识：2D 随图纸朝向、3D 随视角转动，调整方位时从画布本身实时体现 -->
+      <div class="edge-compass" id="edgeCompass" aria-hidden="true">
+        <span class="ec ec-top" data-edge="top">北</span>
+        <span class="ec ec-right" data-edge="right">东</span>
+        <span class="ec ec-bottom" data-edge="bottom">南</span>
+        <span class="ec ec-left" data-edge="left">西</span>
+      </div>
+      <canvas id="plan3d" width="1200" height="800" hidden></canvas>
+      <!-- 3D 水平方位陀螺仪：刻度环随视角反向旋转、顶部指针固定指北，实时显示当前朝向 -->
+      <div class="gyro3d" id="gyro3d" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="92" height="92">
+          <circle cx="50" cy="50" r="46" fill="rgba(15,23,46,.88)" stroke="rgba(150,174,255,.55)" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="rgba(150,174,255,.22)" stroke-width="1"/>
+          <g id="gyroDial">
+            <line x1="50" y1="7" x2="50" y2="15" stroke="#ef7a52" stroke-width="2.4"/>
+            <line x1="50" y1="85" x2="50" y2="93" stroke="rgba(206,224,255,.55)" stroke-width="1.6"/>
+            <line x1="7" y1="50" x2="15" y2="50" stroke="rgba(206,224,255,.55)" stroke-width="1.6"/>
+            <line x1="85" y1="50" x2="93" y2="50" stroke="rgba(206,224,255,.55)" stroke-width="1.6"/>
+            <line x1="19.6" y1="19.6" x2="25" y2="25" stroke="rgba(206,224,255,.35)" stroke-width="1.2"/>
+            <line x1="75" y1="75" x2="80.4" y2="80.4" stroke="rgba(206,224,255,.35)" stroke-width="1.2"/>
+            <line x1="80.4" y1="19.6" x2="75" y2="25" stroke="rgba(206,224,255,.35)" stroke-width="1.2"/>
+            <line x1="25" y1="75" x2="19.6" y2="80.4" stroke="rgba(206,224,255,.35)" stroke-width="1.2"/>
+            <text x="50" y="34" font-size="12" font-weight="700" fill="#ef7a52" text-anchor="middle">N</text>
+            <text x="68" y="54" font-size="10" font-weight="700" fill="#cfe0ff" text-anchor="middle">E</text>
+            <text x="50" y="76" font-size="10" font-weight="700" fill="#9fb2dc" text-anchor="middle">S</text>
+            <text x="32" y="54" font-size="10" font-weight="700" fill="#9fb2dc" text-anchor="middle">W</text>
+          </g>
+          <path d="M50 6 L44.5 17 L55.5 17 Z" fill="#ef7a52" stroke="rgba(255,255,255,.7)" stroke-width="0.8"/>
+          <circle cx="50" cy="50" r="3" fill="#cfe0ff"/>
+        </svg>
+        <span class="gyro3d-label" id="gyroDir">北 0°</span>
+      </div>
+      <!-- 视角改由画布上按住左右拖动连续旋转；开阔度已移入右侧「实时场景」面板的「空间」分区 -->
+      <!-- 右侧实时场景操控面板：颜色 / 亮度 / 太阳光 / 朝向 / 空间 / 图层 / 镜像 / 门 / 写实透视图 -->
+      <aside class="scene-panel" id="scenePanel" aria-label="3D 实时场景操控面板">
+        <div class="sp-head"><span class="sp-ico">☀</span><b>实时场景</b><span class="sp-sub">3D</span>
+          <button class="sp-fold" id="sceneFold" title="收起面板">−</button></div>
+        <div class="sp-body" id="sceneBody">
+          <div class="sp-sec"><div class="sp-title">视角</div>
+            <div class="sp-seg" id="elevSeg">
+              <button data-elev="30" class="active">立体</button><button data-elev="62">俯视</button><button data-elev="3">人视</button>
+            </div>
+            <div class="sp-row"><span>左右镜像</span><label class="sp-switch"><input type="checkbox" data-opt="mirror"><i></i></label></div>
+            <button class="sp-btn" data-scene-action="intro">⟲ 重播入场动画</button>
+          </div>
+          <div class="sp-sec"><div class="sp-title">空间</div>
+            <div class="sp-line"><span>空间开阔度</span><b data-val="openness">70%</b></div>
+            <input class="sp-range" type="range" id="open3dSlider" data-opt="openness" min="0" max="100" step="1" value="70">
+            <div class="sp-sun-tip">越大房间地面越铺开、墙体越薄越高，上传图纸不再拥挤</div>
+          </div>
+          <div class="sp-sec"><div class="sp-title">图层</div>
+            <div class="sp-row"><span>墙体</span><label class="sp-switch"><input type="checkbox" data-opt="layerWalls"><i></i></label></div>
+            <div class="sp-row"><span>地面</span><label class="sp-switch"><input type="checkbox" data-opt="layerFloor"><i></i></label></div>
+            <div class="sp-row"><span>门窗玻璃</span><label class="sp-switch"><input type="checkbox" data-opt="layerOpenings"><i></i></label></div>
+            <div class="sp-row"><span>防护栏</span><label class="sp-switch"><input type="checkbox" data-opt="layerRailings"><i></i></label></div>
+            <div class="sp-row"><span>院子 / 无墙区</span><label class="sp-switch"><input type="checkbox" data-opt="layerYards"><i></i></label></div>
+            <div class="sp-row"><span>名称标签</span><label class="sp-switch"><input type="checkbox" data-opt="layerLabels"><i></i></label></div>
+            <div class="sp-row"><span>环境园艺</span><label class="sp-switch"><input type="checkbox" data-opt="layerOutdoor"><i></i></label></div>
+            <div class="sp-row"><span>太阳光影</span><label class="sp-switch"><input type="checkbox" data-opt="layerSun"><i></i></label></div>
+          </div>
+          <div class="sp-sec"><div class="sp-title">模型</div>
+            <div class="sp-line"><span>墙体高度</span><b data-val="wallHeight">2.65 M</b></div>
+            <input class="sp-range" type="range" data-opt="wallHeight" min="2.4" max="3.0" step="0.05">
+            <div class="sp-line"><span>窗户样式</span></div>
+            <div class="sp-seg" id="frameSeg">
+              <button data-frame="pvc">白色塑钢</button><button data-frame="alu" class="active">灰铝合金</button>
+            </div>
+          </div>
+          <div class="sp-sec"><div class="sp-title">门</div>
+            <div class="sp-line"><span>门颜色</span><input class="sp-color" type="color" data-opt="doorColor"></div>
+            <div class="sp-line"><span>开启角度</span><b data-val="doorOpen">60°</b></div>
+            <input class="sp-range" type="range" data-opt="doorOpen" min="0" max="90" step="1">
+          </div>
+          <div class="sp-sec"><div class="sp-title">颜色与光照</div>
+            <div class="sp-line"><span>墙体颜色</span><input class="sp-color" type="color" data-opt="wallColor"></div>
+            <div class="sp-line"><span>地面颜色</span><input class="sp-color" type="color" data-opt="floorColor"></div>
+            <div class="sp-line"><span>整体亮度</span><b data-val="brightness">100%</b></div>
+            <input class="sp-range" type="range" data-opt="brightness" min="40" max="160" step="1">
+            <div class="sp-line"><span>太阳时刻</span><b data-val="sunHour">14:00</b></div>
+            <input class="sp-range sp-sun" type="range" data-opt="sunHour" min="5" max="21" step="0.5">
+            <div class="sp-sun-tip" id="sunHourTip">午后 · 光影斜射进室内</div>
+            <div class="sp-line"><span>太阳强度</span><b data-val="sunIntensity">78%</b></div>
+            <input class="sp-range" type="range" data-opt="sunIntensity" min="0" max="100" step="1">
+            <div class="sp-line"><span>房屋朝向</span><b data-val="facing">南 180°</b></div>
+            <input class="sp-range sp-facing" type="range" data-opt="facing" min="0" max="360" step="15" value="180">
+            <div class="sp-sun-tip" id="facingTip">朝南 · 正午光从南面射入（坐北朝南）</div>
+          </div>
+          <div class="sp-sec"><div class="sp-title">照片级写实透视图</div>
+            <div class="sp-gallery" id="renderGallery">
+              <button class="sp-shot" data-shot="0"><img src="assets/interior-living.png" alt="客厅午后"><span>客厅 · 午后</span></button>
+              <button class="sp-shot" data-shot="1"><img src="assets/interior-bedroom.png" alt="主卧晨光"><span>主卧 · 晨光</span></button>
+              <button class="sp-shot" data-shot="2"><img src="assets/interior-dining.png" alt="餐厅黄昏"><span>餐厅 · 黄昏</span></button>
+            </div>
+            <button class="sp-btn" data-scene-action="reset">↺ 恢复默认参数</button>
+          </div>
+        </div>
+      </aside>
+      <button class="scene-panel-open" id="scenePanelOpen" hidden>☰ 场景</button>
+      <svg id="plan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 720" width="1040" height="720">
+        <defs>
+          <pattern id="gridSmall" width="14" height="14" patternUnits="userSpaceOnUse">
+            <path d="M 14 0 L 0 0 0 14" fill="none" stroke="#eceef3" stroke-width="1"/>
+          </pattern>
+          <pattern id="gridBig" width="56" height="56" patternUnits="userSpaceOnUse">
+            <rect width="56" height="56" fill="url(#gridSmall)"/>
+            <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#dfe3ea" stroke-width="1.2"/>
+          </pattern>
+          <filter id="deviceShadow" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#263b6b" flood-opacity="0.16"/>
+          </filter>
+        </defs>
+        <rect id="bgRect" x="-6000" y="-6000" width="13040" height="12720" fill="#ffffff"/>
+        <g id="blueprintLayer"></g>
+        <rect id="gridRect" x="-6000" y="-6000" width="13040" height="12720" fill="url(#gridBig)"/>
+        <g id="yardsLayer"></g>
+        <g id="roomsLayer"></g>
+        <g id="wallsLayer" pointer-events="none"></g>
+        <g id="doorsLayer" pointer-events="none"></g>
+        <g id="windowsLayer" pointer-events="none"></g>
+        <g id="glassLayer" pointer-events="none"></g>
+        <g id="railingsLayer" pointer-events="none"></g>
+        <g id="devicesLayer"></g>
+        <g id="leadersLayer"></g>
+        <g id="draftLayer"></g>
+      </svg>
+    </div>
+
+    <div class="status-bar">
+      <span id="statusHint">就绪 · 粗格 = 1 米</span>
+      <span class="spacer"></span>
+      <span>房间 <b id="statRooms">0</b></span>
+      <span>墙段 <b id="statWalls">0</b></span>
+      <span>点位 <b id="statDevices">0</b></span>
+      <span>朝向 <b id="statOrient">北</b></span>
+      <span>预算 <b class="money" id="statTotal">¥0</b></span>
+    </div>
+  </section>
+
+  <!-- 右侧：属性 + 清单 -->
+  <aside class="side side-right" id="sideRight">
+    <div class="tabs" id="rightTabs">
+      <button class="side-toggle" data-collapse="right" title="缩进属性栏">»</button>
+      <button class="tab active" data-tab="props">属性</button>
+      <button class="tab" data-tab="bom">产品清单 <span class="badge" id="bomBadge">0</span></button>
+    </div>
+    <div class="side-rail" data-expand="right" title="展开属性栏"><span>«</span><em>属性 / 清单</em></div>
+
+    <div class="tab-page active" id="tab-props">
+      <div id="propContent"></div>
+    </div>
+
+    <div class="tab-page" id="tab-bom">
+      <div class="bom-head">
+        <div>
+          <strong>设备材料清单</strong>
+          <small id="bomMeta">共 0 项产品</small>
+        </div>
+        <button class="btn btn-sm" data-action="export-xlsx">导出 Excel</button>
+      </div>
+      <div class="bom-scope">
+        <span>统计范围</span>
+        <select id="bomScope">
+          <option value="all">全部画布</option>
+          <option value="active">当前画布</option>
+        </select>
+        <span class="bom-scope-tip" id="bomScopeTip"></span>
+      </div>
+      <div class="bom-scroll">
+        <table class="bom-table" id="bomTable"></table>
+      </div>
+      <div class="bom-fee">
+        <span>服务点位</span>
+        <input id="feeRate" type="number" min="0" max="100" step="1" value="25" title="服务费 = 产品小计 × 服务点位 ÷ 100，例如产品小计 100 元、服务点位 25，服务费 = 100 × 0.25 = 25 元">
+        <span id="feeUnit">点（服务费 = 产品小计 × 25 ÷ 100）</span>
+      </div>
+      <div class="bom-total" id="bomTotal"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- 写实室内透视图灯箱 -->
+<div class="render-lightbox" id="renderLightbox" hidden>
+  <button class="rl-close" id="rlClose" title="关闭">✕</button>
+  <button class="rl-nav rl-prev" id="rlPrev" title="上一张">‹</button>
+  <img id="rlImg" src="" alt="写实室内透视图">
+  <button class="rl-nav rl-next" id="rlNext" title="下一张">›</button>
+  <div class="rl-cap" id="rlCap"></div>
+</div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<input type="file" id="jsonInput" accept="application/json,.json" hidden>
+<input type="file" id="imageInput" accept="image/*" hidden>
+<input type="file" id="blueprintInput" accept="image/*,.pptx,.pdf,.svg" hidden>
+<input type="file" id="catalogInput" accept=".xlsx,.csv,.tsv,text/csv" hidden>
+
+<script src="js/catalog.js"></script>
+<script src="js/data.js"></script>
+<script src="js/exporters.js"></script>
+<script src="js/store.js"></script>
+<script src="js/importer.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/iso3d.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
